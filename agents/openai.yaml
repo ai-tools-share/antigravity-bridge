@@ -1,0 +1,4 @@
+interface:
+  display_name: "Antigravity Bridge"
+  short_description: "在 Codex 或 Claude Code 中用 Antigravity 额度委派分析和审查"
+  default_prompt: "使用 $antigravity-bridge 选择 Antigravity 模型。"
