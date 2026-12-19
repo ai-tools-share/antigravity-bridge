@@ -18,7 +18,7 @@ esac
 check "$dest"
 mkdir -p "$(dirname "$dest")"
 mkdir "$dest"
-cp -R SKILL.md .python-version agents scripts "$dest/"
+cp -R LICENSE SKILL.md .python-version agents scripts "$dest/"
 if [ "${1:-}" = "--all" ]; then
   for dir in "$HOME/.claude/skills" "$HOME/.gemini/config/skills"; do
     mkdir -p "$dir"

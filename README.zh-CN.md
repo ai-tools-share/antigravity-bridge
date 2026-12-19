@@ -62,3 +62,7 @@ sh install.sh --all   # 同时为 Claude Code 和 Antigravity 创建链接
 ## 测试与卸载
 
 在项目目录运行 `uv run --no-project --python 3.12 -m unittest discover -s tests` 可执行离线测试。卸载前备份修改，先移除安装程序在 `~/.claude/skills/` 和 `~/.gemini/config/skills/` 创建的同名链接，再移除安装目录。
+
+## 开源许可
+
+[MIT 许可证](LICENSE)

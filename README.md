@@ -68,3 +68,7 @@ printf '%s\n' 'Check this expression: 2+2=4' | uv run --no-project --python 3.12
 ## Development and removal
 
 Run six offline checks with `uv run --no-project --python 3.12 -m unittest discover -s tests`. To uninstall, remove only the links created by the installer in `~/.claude/skills/` and `~/.gemini/config/skills/`, then remove the installed skill directory. Back up local edits first.
+
+## License
+
+[MIT](LICENSE)
