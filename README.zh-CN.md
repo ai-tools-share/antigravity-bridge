@@ -27,11 +27,11 @@ Antigravity Bridge 把这几步放回当前对话。你决定哪部分工作交�
 
 1. 安装 [uv](https://docs.astral.sh/uv/)，运行 `uv python install 3.12`。
 2. 安装 [Antigravity CLI](https://antigravity.google/docs/cli/headless/)，运行 `agy` 登录。需要反向调用时，用 ChatGPT 账号登录 Codex CLI。
-3. [下载 ZIP](https://github.com/ai-tools-share/antigravity-bridge/archive/refs/heads/main.zip) 并解压进入项目目录，或运行以下命令克隆仓库。
+3. [下载 ZIP](https://github.com/ai-tools-share/antigravity-bridge-skill/archive/refs/heads/main.zip) 并解压进入项目目录，或运行以下命令克隆仓库。
 
 ```sh
-git clone https://github.com/ai-tools-share/antigravity-bridge.git
-cd antigravity-bridge
+git clone https://github.com/ai-tools-share/antigravity-bridge-skill.git
+cd antigravity-bridge-skill
 ```
 
 阅读 `install.sh`，从下面两条命令中选一条运行。
@@ -52,6 +52,16 @@ sh install.sh --all   # 同时为 Claude Code 和 Antigravity 创建链接
 - 让 Neon 和 Opus 分别审查下面这段函数，只发送我贴出的代码。
 
 客户端是否提供可点击的选项取决于宿主环境。也可以直接说出模型名。命令行示例见 [英文说明](README.md#cli-examples)。
+
+## 可选：额度感知的自动路由
+
+仅在同一段文本获准发给 Antigravity 的 Gemini 和 Claude 两个来源时使用 `auto`。只授权一个来源时请用 `ask`。以下示例将发送虚构文本：
+
+```sh
+printf '%s\n' '给出空 CSV 导出的两条验收条件。' | uv run --no-project --python 3.12 scripts/bridge.py auto analysis --reserve 10 --deadline 100
+```
+
+可选任务类型：`simple / analysis / code / architecture / review`。自动模式检查可用模型、五小时与周额度；窗口未知或余额不高于预留线会跳过该池。在同一个总时限内最多发出两个推理请求。权限或安全拒绝、未知错误不会改换来源。路由顺序与默认时限见 [SKILL.md](SKILL.md)。标准输出含回答及记录；如需留痕，只保存 `record`。若返回 `handoff_needed`（退出码 2），由调用方决定，不会自动开启 Codex。
 
 ## 数据和额度
 

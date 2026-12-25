@@ -27,11 +27,11 @@ Only requests delegated through `agy` use Antigravity quota. Planning, coordinat
 
 Install [uv](https://docs.astral.sh/uv/), Python 3.12 via `uv python install 3.12`, and [Antigravity CLI](https://antigravity.google/docs/cli/headless/). Sign in with `agy`. For the reverse direction, sign in to Codex CLI using ChatGPT.
 
-[Download the ZIP](https://github.com/ai-tools-share/antigravity-bridge/archive/refs/heads/main.zip) and extract it, or clone the repository.
+[Download the ZIP](https://github.com/ai-tools-share/antigravity-bridge-skill/archive/refs/heads/main.zip) and extract it, or clone the repository.
 
 ```sh
-git clone https://github.com/ai-tools-share/antigravity-bridge.git
-cd antigravity-bridge
+git clone https://github.com/ai-tools-share/antigravity-bridge-skill.git
+cd antigravity-bridge-skill
 ```
 
 Inspect `install.sh` and choose **one** command.
@@ -58,6 +58,16 @@ printf '%s\n' 'Explain a race condition.' | uv run --no-project --python 3.12 sc
 printf '%s\n' 'Check this expression: 2+2=4' | uv run --no-project --python 3.12 scripts/bridge.py ask codex
 ```
 
+## Optional quota-aware routing
+
+Use `auto` **only if the same input may be sent to both Gemini and Claude through Antigravity**. For a single approved recipient, use `ask`. The following example submits synthetic text:
+
+```sh
+printf '%s\n' 'List two acceptance checks for an empty CSV export.' | uv run --no-project --python 3.12 scripts/bridge.py auto analysis --reserve 10 --deadline 100
+```
+
+Choose `simple`, `analysis`, `code`, `architecture`, or `review`. The bridge checks the available models and both quota windows before routing. It skips a pool with unknown quota or a balance at/below the reserve, and makes at most two inference requests under one deadline. Permission/policy refusals and unidentified errors stop routing. See [SKILL.md](SKILL.md) for priorities and budgets. Stdout contains the answer and metadata; save only the `record` if you need an audit trail. Exit code 2 with `handoff_needed` means control returns to the caller without launching Codex.
+
 ## Limits and privacy
 
 - This independent skill delegates text using local CLIs. It does not transfer credits, export login tokens, or change the native model picker.
@@ -67,7 +77,7 @@ printf '%s\n' 'Check this expression: 2+2=4' | uv run --no-project --python 3.12
 
 ## Development and removal
 
-Run six offline checks with `uv run --no-project --python 3.12 -m unittest discover -s tests`. To uninstall, remove only the links created by the installer in `~/.claude/skills/` and `~/.gemini/config/skills/`, then remove the installed skill directory. Back up local edits first.
+Run the offline checks with `uv run --no-project --python 3.12 -m unittest discover -s tests`. To uninstall, remove only the links created by the installer in `~/.claude/skills/` and `~/.gemini/config/skills/`, then remove the installed skill directory. Back up local edits first.
 
 ## License
 
